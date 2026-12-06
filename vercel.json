@@ -4,7 +4,7 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/((?!favicon\\.svg|styles\\.css|app\\.js).*)",
+      "source": "/(.*)",
       "destination": "/index.html"
     }
   ],
