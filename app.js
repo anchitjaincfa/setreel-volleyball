@@ -20,10 +20,14 @@ const SEED={version:VERSION,role:"club",notice:"",athletes:[
 {id:"c10",gameId:"g1",athleteId:"a5",label:"Right-side kill",time:1128,duration:9,confidence:90,included:true},
 {id:"u1",gameId:"g1",athleteId:null,label:"Jersey obscured",time:906,duration:8,confidence:58,included:false},{id:"u2",gameId:"g1",athleteId:null,label:"Two players at ball",time:1673,duration:10,confidence:51,included:false},{id:"u3",gameId:"g1",athleteId:null,label:"Partial jersey match",time:2941,duration:9,confidence:62,included:false},{id:"u4",gameId:"g1",athleteId:null,label:"Player entered late",time:3550,duration:7,confidence:47,included:false}
 ],discarded:[]};
-let state=null,timer=null;
+let state=null,timer=null,shareCache=new Map;
 function clone(){let s=JSON.parse(JSON.stringify(SEED));s.games[1].startedAt=Date.now()-26000;return s}
-function load(){try{let x=JSON.parse(localStorage.getItem(KEY));if(!x||x.version!==VERSION)throw 0;return x}catch(e){let s=clone();if(localStorage.getItem(KEY))s.notice="Saved demo data was safely reset.";return s}}
-function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function load(){let had=false;try{let raw=localStorage.getItem(KEY);had=!!raw;if(!raw)return clone();let x=JSON.parse(raw);if(!x||x.version!==VERSION)throw 0;return x}catch(e){let s=clone();if(had)s.notice="Saved demo data was safely reset.";return s}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){if(state)state.notice="Storage unavailable; changes last only until refresh.";return false}}
+function setRobots(v){if(typeof document==="undefined")return;let m=document.querySelector('meta[name="robots"]');if(!m){m=document.createElement("meta");m.name="robots";document.head.appendChild(m)}m.content=v}
+function canAct(role,action,id){if(["release","game-release","retry","discard","clip","move","assign","upload"].includes(action))return role==="club";if(["guardian","publish","unpublish","copy","profile"].includes(action))return role==="family"&&id==="a1";return true}
+function canPublish(a,s){s=s||state;if(!a||!s)return false;let cs=a.clipIds.map(id=>s.clips.find(c=>c.id===id)).filter(c=>c&&c.included&&!s.discarded.includes(c.id));return !!(a.mediaRelease&&a.guardian&&cs.length>=1&&cs.length<=12&&cs.every(c=>s.games.find(g=>g.id===c.gameId)?.released))}
+function unpublishClip(c){if(c&&c.athleteId){let a=state.athletes.find(x=>x.id===c.athleteId);if(a)a.published=false}}
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
 function nav(p,l,c){return '<a href="'+p+'" data-route class="'+(c||"")+'">'+esc(l)+'</a>'}
 function status(g){if(!g.startedAt||["failed","needs-review","ready"].includes(g.status))return g.status;let n=Date.now()-g.startedAt;if(n<12000)return"uploading";if(n<26000)return"syncing";if(n<42000)return"finding-rallies";if(n<58000)return"tagging-jerseys";if(n<74000)return"cutting-reels";g.status="needs-review";g.startedAt=null;save();return g.status}
