@@ -24,6 +24,16 @@ jobs:
         run: node --check app.js
       - name: ESLint undefined identifier check
         run: npx --yes eslint@9.39.1 app.js
+      - name: Prove undefined identifiers fail the gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'rm -f .eslint-negative.js' EXIT
+          printf 'intentionalUndefinedIdentifier;\n' > .eslint-negative.js
+          if npx --yes eslint@9.39.1 --no-ignore .eslint-negative.js; then
+            echo "ESLint no-undef failed to reject the fixture"
+            exit 1
+          fi
       - name: Action regression guards
         run: node --test tests/no-undef.test.mjs
       - name: Product and privacy tests
