@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
-const { SEED, POSITIONS, CONTACT, publicProjection, parseSnapshot, validPublic, canPublish, canAct } = require("../app.js");
+const { SEED, POSITIONS, CONTACT, publicProjection, parseSnapshot, validPublic, validPublicText, canPublish, canAct } = require("../app.js");
 
 const clone = () => JSON.parse(JSON.stringify(SEED));
 const hashFor = (value) => "#profile=" + Buffer.from(JSON.stringify(value), "utf8").toString("base64url");
@@ -48,6 +48,13 @@ test("contact filter catches direct and obfuscated details", () => {
   assert.equal(CONTACT.test("great at serve receive"), false);
 });
 
+test("profile text validation is independent from reel readiness", () => {
+  assert.equal(validPublicText("Spring Highlights", "Great at serve receive and transition offense."), true);
+  assert.equal(validPublicText("Email player@example.com", "Strong outside."), false);
+  assert.equal(validPublicText("Highlights", "<script>alert(1)</script>"), false);
+  assert.equal(validPublicText("Highlights", ""), false);
+});
+
 test("publishing fails every missing gate", () => {
   const base = clone(), athlete = base.athletes[0];
   assert.equal(canPublish(athlete, base), true);
@@ -77,4 +84,6 @@ test("boot and upload paths retain security tripwires", () => {
   assert.doesNotMatch(source, /discard"\)\{unpublishClip\(c\)/);
   assert.match(source, /publicProjection\(x,state\)/);
   assert.match(source, /shareCache\.clear\(\)/);
+  assert.match(source, /document\.getElementById\("app"\)/);
+  assert.doesNotMatch(source, /querySelector\(l\.getAttribute\("href"\)\)/);
 });
