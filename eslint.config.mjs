@@ -1,6 +1,6 @@
 export default [
   {
-    files: ["app.js"],
+    files: ["**/*.js"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "script",
