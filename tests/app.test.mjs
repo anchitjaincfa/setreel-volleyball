@@ -42,9 +42,10 @@ test("strict snapshot accepts projection and rejects malicious or extra data", (
 });
 
 test("contact filter catches direct and obfuscated details", () => {
-  for (const value of ["player@example.com","555-010-1234","@player","https://example.com","player [at] mail.com","find me on Instagram"]) {
+  for (const value of ["player@example.com","555-010-1234","4155550199","@player","https://example.com","player [at] mail.com","playerportfolio.com","find me on Instagram"]) {
     assert.equal(CONTACT.test(value), true, value);
   }
+  assert.equal(CONTACT.test("great at serve receive"), false);
 });
 
 test("publishing fails every missing gate", () => {
@@ -72,4 +73,8 @@ test("boot and upload paths retain security tripwires", () => {
   assert.match(source, /data-skip-app/);
   assert.match(source, /Self-contained demo links cannot be revoked/);
   assert.doesNotMatch(source, /FileReader|fetch\s*\(|XMLHttpRequest/);
+  assert.doesNotMatch(source, /encode\(pub\(/);
+  assert.doesNotMatch(source, /discard"\)\{unpublishClip\(c\)/);
+  assert.match(source, /publicProjection\(x,state\)/);
+  assert.match(source, /shareCache\.clear\(\)/);
 });
