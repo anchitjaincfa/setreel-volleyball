@@ -1,6 +1,8 @@
-const test = require("node:test");
-const assert = require("node:assert/strict");
-const fs = require("node:fs");
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
 const { SEED, POSITIONS, CONTACT } = require("../app.js");
 
 test("seed uses unique valid jerseys, positions, and recruiting grad years", () => {
