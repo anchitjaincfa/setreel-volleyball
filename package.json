@@ -1,0 +1,13 @@
+{
+  "name": "setreel-volleyball",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A browser-only volleyball recruiting reel product demo.",
+  "scripts": {
+    "check": "node --check app.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
