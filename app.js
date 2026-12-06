@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-const KEY="setreel:demo:v1",VERSION=1,POSITIONS=["OH","OPP","MB","S","L","DS"],CONTACT=/(?:https?:\/\/|www\.|[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}|@\w{2,})/i;
+const KEY="setreel:demo:v1",VERSION=1,POSITIONS=["OH","OPP","MB","S","L","DS"],CONTACT=/(?:https?:\/\/|www\.|[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}|@\w{2,}|\b(?:instagram|tiktok|snapchat|discord)\b|[\w.-]+\s*(?:\[at\]|\(at\)|\sat\s)\s*[\w.-]+)/i;
 const SEED={version:VERSION,role:"club",notice:"",athletes:[
 {id:"a1",name:"Maya Chen",initials:"MC",jersey:12,position:"OH",gradYear:2028,height:"5′10″",city:"Oakland, CA",bio:"Six-rotation outside with calm serve receive and a fast transition arm.",mediaRelease:true,guardian:true,published:true,token:"q7m2v9kx",title:"Fall Qualifier Highlights",clipIds:["c1","c2","c3"]},
 {id:"a2",name:"Nora Reyes",initials:"NR",jersey:3,position:"S",gradYear:2028,height:"5′8″",city:"San Mateo, CA",bio:"Tempo setter focused on clean location, aggressive serving, and composed decisions.",mediaRelease:true,guardian:false,published:false,token:"h4p8t2zc",title:"Setter Showcase",clipIds:["c4","c5"]},
